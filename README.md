@@ -48,7 +48,17 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 > ⚠️ Keep `OTP_SECRET` stable. It derives the vault encryption key — if you change
 > it later, previously stored passwords can no longer be decrypted.
 
-Netlify Blobs needs no setup — it's enabled automatically for your site.
+### If you see "The environment has not been configured to use Netlify Blobs"
+
+Some deploys don't auto-wire Blobs. Add two more environment variables and
+redeploy:
+
+| Key | Where to find it |
+| --- | ---------------- |
+| `BLOBS_SITE_ID` | Netlify → **Site configuration → General → Site information → Site ID** |
+| `BLOBS_TOKEN` | Netlify → your avatar → **User settings → Applications → Personal access tokens → New access token** |
+
+The functions use these automatically when present.
 
 ## Run locally
 

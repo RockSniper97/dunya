@@ -19,8 +19,18 @@ export function json(statusCode, body) {
 // ---------------------------------------------------------------------------
 // Stores (Netlify Blobs — no external database)
 // ---------------------------------------------------------------------------
-export const accountsStore = () => getStore('accounts'); // key: email -> {email, salt, hash}
-export const vaultStore = () => getStore('vaults');       // key: email -> [entries]
+// On Netlify, Blobs is usually auto-configured. If the runtime doesn't inject
+// that context (the "environment has not been configured" error), fall back to
+// explicit credentials from env vars: BLOBS_SITE_ID + BLOBS_TOKEN.
+function makeStore(name) {
+  const siteID = process.env.BLOBS_SITE_ID || process.env.NETLIFY_SITE_ID;
+  const token = process.env.BLOBS_TOKEN || process.env.NETLIFY_AUTH_TOKEN;
+  if (siteID && token) return getStore({ name, siteID, token });
+  return getStore(name);
+}
+
+export const accountsStore = () => makeStore('accounts'); // key: email -> {email, salt, hash}
+export const vaultStore = () => makeStore('vaults');       // key: email -> [entries]
 
 // ---------------------------------------------------------------------------
 // Account passwords: scrypt hash (never stored in plain text)
