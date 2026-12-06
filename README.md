@@ -15,11 +15,11 @@ Functions** + Gmail. That's the whole stack.
 
 Seeded automatically on first use:
 
-- **admin@gmail.com** / **admin**
+- **dunyawaleedambusaidi@gmail.com** / **admin**
 
-`admin@gmail.com` is not a real inbox, so its 2FA code is delivered to the
-manager Gmail you set in `GMAIL_USER`. Any other account you sign up receives
-its code at its own real email address.
+The 2FA code is emailed to that address (a real inbox). You can override the
+default with `ADMIN_EMAIL` / `ADMIN_PASSWORD` environment variables. Change the
+admin password after first login via "Forgot password".
 
 ## Pieces
 

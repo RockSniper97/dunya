@@ -37,13 +37,17 @@ export function verifyPassword(password, salt, hash) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+// The default manager account.
+export const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'dunyawaleedambusaidi@gmail.com').toLowerCase();
+export const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin';
+
 // Seed the default manager account once.
 export async function ensureAdmin() {
   const store = accountsStore();
-  const existing = await store.get('admin@gmail.com', { type: 'json' });
+  const existing = await store.get(ADMIN_EMAIL, { type: 'json' });
   if (!existing) {
-    const { salt, hash } = hashPassword('admin');
-    await store.setJSON('admin@gmail.com', { email: 'admin@gmail.com', salt, hash, isAdmin: true });
+    const { salt, hash } = hashPassword(ADMIN_PASSWORD);
+    await store.setJSON(ADMIN_EMAIL, { email: ADMIN_EMAIL, salt, hash, isAdmin: true });
   }
 }
 

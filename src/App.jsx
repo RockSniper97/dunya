@@ -120,8 +120,6 @@ function Auth({ toOtp, toReset }) {
           <div className="row"><button type="button" className="link" onClick={toReset}>Forgot password?</button></div>
         )}
       </form>
-
-      <p className="hint">Default admin — <b>admin@gmail.com</b> / <b>admin</b></p>
     </main>
   );
 }
@@ -388,11 +386,7 @@ function Vault({ session, email, signOut }) {
 }
 
 /* ------------------------------------------------------------------ bits */
-function Brand({ small }) {
-  return (
-    <div className={small ? 'brand small' : 'brand'}>
-      <span className="dot" />
-      <span className="brand-name">Dunya Vault</span>
-    </div>
-  );
+// Brand label intentionally removed per request — renders nothing.
+function Brand() {
+  return null;
 }

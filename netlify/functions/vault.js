@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { env, json, vaultStore, checkSession, encrypt, decrypt } from './_lib.js';
 
 export async function handler(event) {
+  try {
   const { OTP_SECRET } = env();
   if (!OTP_SECRET) return json(500, { error: 'Vault is not configured on the server.' });
 
@@ -62,6 +63,10 @@ export async function handler(event) {
   }
 
   return json(405, { error: 'Method not allowed' });
+  } catch (err) {
+    console.error('vault crashed:', err);
+    return json(500, { error: `Server error: ${err.message}` });
+  }
 }
 
 function safeDecrypt(blob, secret) {
