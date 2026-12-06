@@ -1,4 +1,4 @@
-import { env, json, checkOtpToken, makeSession } from './_lib.js';
+import { env, json, checkOtpToken, makeSession, isAdminEmail } from './_lib.js';
 
 export async function handler(event) {
   if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' });
@@ -18,9 +18,9 @@ export async function handler(event) {
     const result = checkOtpToken(token, code, OTP_SECRET);
     if (!result.ok) return json(401, { error: result.error });
 
-    // 2FA passed — issue a session token for the vault.
+    // 2FA passed — issue a session token.
     const session = makeSession(result.email, OTP_SECRET);
-    return json(200, { ok: true, email: result.email, session });
+    return json(200, { ok: true, email: result.email, session, isAdmin: isAdminEmail(result.email) });
   } catch (err) {
     console.error('verify-otp crashed:', err);
     return json(500, { error: `Server error: ${err.message}` });

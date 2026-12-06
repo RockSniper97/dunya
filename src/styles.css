@@ -175,3 +175,6 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(109, 139, 
 .chip { border: 1px solid var(--field-border); background: transparent; color: var(--muted); padding: 5px 10px; border-radius: 7px; cursor: pointer; font-size: 0.76rem; }
 .chip:hover { color: var(--text); border-color: var(--accent); }
 .chip.danger:hover { color: var(--error); border-color: var(--error); }
+
+.badge { display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.5px; padding: 3px 8px; border-radius: 6px; }
+.badge.small { font-size: 0.6rem; padding: 2px 6px; vertical-align: middle; }

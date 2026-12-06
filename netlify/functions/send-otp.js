@@ -33,7 +33,7 @@ export async function handler(event) {
     if (mode === 'signup') {
       if (account) return json(409, { error: 'An account with this email already exists. Sign in instead.' });
       const { salt, hash } = hashPassword(password);
-      await store.setJSON(email, { email, salt, hash });
+      await store.setJSON(email, { email, salt, hash, createdAt: Date.now() });
     } else if (mode === 'reset') {
       if (!account) return json(404, { error: 'No account found for this email.' });
     } else {

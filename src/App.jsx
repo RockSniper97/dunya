@@ -1,31 +1,37 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 
-const STEP = { AUTH: 'auth', OTP: 'otp', RESET: 'reset', VAULT: 'vault' };
+const STEP = { AUTH: 'auth', OTP: 'otp', RESET: 'reset', HOME: 'home' };
 const SESSION_KEY = 'dunya.session';
 const EMAIL_KEY = 'dunya.email';
+const ADMIN_KEY = 'dunya.isAdmin';
 
 export default function App() {
   const [step, setStep] = useState(STEP.AUTH);
   const [session, setSession] = useState(() => localStorage.getItem(SESSION_KEY) || '');
   const [email, setEmail] = useState(() => localStorage.getItem(EMAIL_KEY) || '');
+  const [isAdmin, setIsAdmin] = useState(() => localStorage.getItem(ADMIN_KEY) === '1');
 
   useEffect(() => {
-    if (session) setStep(STEP.VAULT);
+    if (session) setStep(STEP.HOME);
   }, []); // eslint-disable-line
 
-  function onSignedIn(sess, addr) {
+  function onSignedIn(sess, addr, admin) {
     localStorage.setItem(SESSION_KEY, sess);
     localStorage.setItem(EMAIL_KEY, addr);
+    localStorage.setItem(ADMIN_KEY, admin ? '1' : '0');
     setSession(sess);
     setEmail(addr);
-    setStep(STEP.VAULT);
+    setIsAdmin(!!admin);
+    setStep(STEP.HOME);
   }
 
   function signOut() {
     localStorage.removeItem(SESSION_KEY);
     localStorage.removeItem(EMAIL_KEY);
+    localStorage.removeItem(ADMIN_KEY);
     setSession('');
     setEmail('');
+    setIsAdmin(false);
     setStep(STEP.AUTH);
   }
 
@@ -40,7 +46,9 @@ export default function App() {
       )}
       {step === STEP.OTP && <Otp email={email} onVerified={onSignedIn} back={() => setStep(STEP.AUTH)} />}
       {step === STEP.RESET && <ResetFlow back={() => setStep(STEP.AUTH)} />}
-      {step === STEP.VAULT && <Vault session={session} email={email} signOut={signOut} />}
+      {step === STEP.HOME && (isAdmin
+        ? <AdminDashboard session={session} email={email} signOut={signOut} />
+        : <Welcome email={email} signOut={signOut} />)}
     </div>
   );
 }
@@ -237,7 +245,7 @@ function Otp({ email, onVerified, back }) {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Invalid or expired code.');
       sessionStorage.removeItem('dunya.otpToken');
-      onVerified(data.session, data.email);
+      onVerified(data.session, data.email, data.isAdmin);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -285,22 +293,39 @@ function OtpInput({ value, onChange }) {
   );
 }
 
-/* ------------------------------------------------------------------ Vault */
-function Vault({ session, email, signOut }) {
-  const [entries, setEntries] = useState([]);
+/* ------------------------------------------------------------- Welcome */
+// Regular (non-admin) users: a simple welcome screen.
+function Welcome({ email, signOut }) {
+  return (
+    <main className="card">
+      <div className="vault-head">
+        <span className="who-email">{email}</span>
+        <button className="link" onClick={signOut}>Sign out</button>
+      </div>
+      <div className="done" style={{ marginTop: 10 }}>
+        <div className="check">👋</div>
+        <h1>Welcome, {email.split('@')[0]}!</h1>
+        <p className="sub">You're signed in to Dunya. Thanks for joining.</p>
+        <button className="btn" type="button" onClick={signOut}>Sign out</button>
+      </div>
+    </main>
+  );
+}
+
+/* --------------------------------------------------------- AdminDashboard */
+// Admin only: list of accounts that signed up, with delete.
+function AdminDashboard({ session, email, signOut }) {
+  const [accounts, setAccounts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [adding, setAdding] = useState(false);
-  const [form, setForm] = useState({ site: '', username: '', password: '' });
-  const [reveal, setReveal] = useState({}); // id -> bool
 
   const api = useCallback(async (method, body) => {
-    const res = await fetch('/.netlify/functions/vault', {
+    const res = await fetch('/.netlify/functions/accounts', {
       method,
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session}` },
       body: body ? JSON.stringify(body) : undefined,
     });
-    if (res.status === 401) { signOut(); throw new Error('Session expired. Please log in again.'); }
+    if (res.status === 401) { signOut(); throw new Error('Session expired. Please sign in again.'); }
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Request failed.');
     return data;
@@ -308,74 +333,54 @@ function Vault({ session, email, signOut }) {
 
   const load = useCallback(async () => {
     setLoading(true); setError('');
-    try { const d = await api('GET'); setEntries(d.entries); }
+    try { const d = await api('GET'); setAccounts(d.accounts); }
     catch (e) { setError(e.message); }
     finally { setLoading(false); }
   }, [api]);
 
   useEffect(() => { load(); }, [load]);
 
-  async function add(e) {
-    e.preventDefault(); setError('');
-    if (!form.site || !form.password) { setError('Site and password are required.'); return; }
-    try { await api('POST', form); setForm({ site: '', username: '', password: '' }); setAdding(false); await load(); }
+  async function remove(addr) {
+    if (!window.confirm(`Delete account ${addr}?`)) return;
+    try { await api('DELETE', { email: addr }); setAccounts((x) => x.filter((a) => a.email !== addr)); }
     catch (err) { setError(err.message); }
   }
 
-  async function remove(id) {
-    try { await api('DELETE', { id }); setEntries((x) => x.filter((e) => e.id !== id)); }
-    catch (err) { setError(err.message); }
-  }
-
-  function copy(text) { navigator.clipboard?.writeText(text); }
+  const fmt = (ts) => (ts ? new Date(ts).toLocaleString() : '—');
 
   return (
     <main className="card vault">
       <div className="vault-head">
-        <Brand small />
+        <span className="badge">ADMIN</span>
         <div className="who">
           <span className="who-email">{email}</span>
           <button className="link" onClick={signOut}>Sign out</button>
         </div>
       </div>
 
-      <div className="welcome">👋 Welcome back, <b>{email}</b></div>
+      <div className="welcome">👋 Welcome back, admin — <b>{email}</b></div>
 
       <div className="vault-title">
-        <h1>Your vault</h1>
-        <button className="btn-mini" onClick={() => setAdding((v) => !v)}>{adding ? 'Close' : '+ Add'}</button>
+        <h1>Accounts</h1>
+        <button className="btn-mini" onClick={load}>Refresh</button>
       </div>
-      <p className="sub">Passwords are encrypted (AES-256-GCM) before they're stored.</p>
-
-      {adding && (
-        <form className="add" onSubmit={add}>
-          <input placeholder="Site / app (e.g. GitHub)" value={form.site} onChange={(e) => setForm({ ...form, site: e.target.value })} />
-          <input placeholder="Username / email" value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value })} />
-          <input placeholder="Password to store" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
-          <button className="btn" type="submit">Save entry</button>
-        </form>
-      )}
+      <p className="sub">{accounts.length} registered account{accounts.length === 1 ? '' : 's'}. Passwords are stored hashed (scrypt) and are never shown.</p>
 
       {error && <p className="error">{error}</p>}
       {loading ? (
         <p className="sub">Loading…</p>
-      ) : entries.length === 0 ? (
-        <p className="empty">No passwords saved yet. Click <b>+ Add</b> to store your first one.</p>
+      ) : accounts.length === 0 ? (
+        <p className="empty">No accounts yet.</p>
       ) : (
         <ul className="list">
-          {entries.map((e) => (
-            <li key={e.id} className="item">
+          {accounts.map((a) => (
+            <li key={a.email} className="item">
               <div className="item-main">
-                <div className="item-site">{e.site}</div>
-                {e.username && <div className="item-user">{e.username}</div>}
-                <div className="item-pw">
-                  <code>{reveal[e.id] ? e.password : '•'.repeat(Math.min(10, e.password.length || 8))}</code>
-                </div>
+                <div className="item-site">{a.email} {a.isAdmin && <span className="badge small">admin</span>}</div>
+                <div className="item-user">Signed up: {fmt(a.createdAt)}</div>
               </div>
               <div className="item-actions">
-                <button className="chip" onClick={() => setReveal((r) => ({ ...r, [e.id]: !r[e.id] }))}>{reveal[e.id] ? 'Hide' : 'Show'}</button>
-                <button className="chip" onClick={() => copy(e.password)}>Copy</button>
-                <button className="chip danger" onClick={() => remove(e.id)}>Delete</button>
+                {!a.isAdmin && <button className="chip danger" onClick={() => remove(a.email)}>Delete</button>}
               </div>
             </li>
           ))}

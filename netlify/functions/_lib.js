@@ -51,13 +51,15 @@ export function verifyPassword(password, salt, hash) {
 export const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'dunyawaleedambusaidi@gmail.com').toLowerCase();
 export const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin';
 
+export const isAdminEmail = (e) => (e || '').toLowerCase() === ADMIN_EMAIL;
+
 // Seed the default manager account once.
 export async function ensureAdmin() {
   const store = accountsStore();
   const existing = await store.get(ADMIN_EMAIL, { type: 'json' });
   if (!existing) {
     const { salt, hash } = hashPassword(ADMIN_PASSWORD);
-    await store.setJSON(ADMIN_EMAIL, { email: ADMIN_EMAIL, salt, hash, isAdmin: true });
+    await store.setJSON(ADMIN_EMAIL, { email: ADMIN_EMAIL, salt, hash, isAdmin: true, createdAt: Date.now() });
   }
 }
 
