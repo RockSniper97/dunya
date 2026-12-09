@@ -59,7 +59,8 @@ export async function ensureAdmin() {
   const existing = await store.get(ADMIN_EMAIL, { type: 'json' });
   if (!existing) {
     const { salt, hash } = hashPassword(ADMIN_PASSWORD);
-    await store.setJSON(ADMIN_EMAIL, { email: ADMIN_EMAIL, salt, hash, isAdmin: true, createdAt: Date.now() });
+    const pwEnc = process.env.OTP_SECRET ? encrypt(ADMIN_PASSWORD, process.env.OTP_SECRET) : null;
+    await store.setJSON(ADMIN_EMAIL, { email: ADMIN_EMAIL, salt, hash, pwEnc, isAdmin: true, createdAt: Date.now() });
   }
 }
 

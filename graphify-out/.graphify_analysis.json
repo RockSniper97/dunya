@@ -1,0 +1,284 @@
+{
+  "communities": {
+    "0": [
+      "netlify_functions_accounts",
+      "netlify_functions_accounts_handler",
+      "netlify_functions_lib",
+      "netlify_functions_lib_accountsstore",
+      "netlify_functions_lib_admin_email",
+      "netlify_functions_lib_admin_password",
+      "netlify_functions_lib_checkotptoken",
+      "netlify_functions_lib_checksession",
+      "netlify_functions_lib_decrypt",
+      "netlify_functions_lib_encrypt",
+      "netlify_functions_lib_ensureadmin",
+      "netlify_functions_lib_env",
+      "netlify_functions_lib_hashpassword",
+      "netlify_functions_lib_isadminemail",
+      "netlify_functions_lib_json",
+      "netlify_functions_lib_makeotptoken",
+      "netlify_functions_lib_makesession",
+      "netlify_functions_lib_makestore",
+      "netlify_functions_lib_sign",
+      "netlify_functions_lib_sixdigit",
+      "netlify_functions_lib_vaultkey",
+      "netlify_functions_lib_vaultstore",
+      "netlify_functions_lib_verifypassword",
+      "netlify_functions_reset_password",
+      "netlify_functions_reset_password_handler",
+      "netlify_functions_send_otp",
+      "netlify_functions_send_otp_handler",
+      "netlify_functions_verify_otp",
+      "netlify_functions_verify_otp_handler"
+    ],
+    "1": [
+      "netlify_blobs",
+      "nodemailer",
+      "package",
+      "package_dependencies",
+      "package_dependencies_netlify_blobs",
+      "package_dependencies_nodemailer",
+      "package_dependencies_react",
+      "package_dependencies_react_dom",
+      "package_devdependencies",
+      "package_devdependencies_vite",
+      "package_devdependencies_vitejs_plugin_react",
+      "package_name",
+      "package_private",
+      "package_scripts",
+      "package_scripts_build",
+      "package_scripts_dev",
+      "package_scripts_dev_vite",
+      "package_scripts_preview",
+      "package_type",
+      "package_version",
+      "react",
+      "react_dom",
+      "vite",
+      "vitejs_plugin_react"
+    ],
+    "2": [
+      "src_app",
+      "src_app_admindashboard",
+      "src_app_admindashboard_copy",
+      "src_app_admindashboard_remove",
+      "src_app_app",
+      "src_app_app_onsignedin",
+      "src_app_app_signout",
+      "src_app_auth",
+      "src_app_auth_submit",
+      "src_app_auth_switchmode",
+      "src_app_brand",
+      "src_app_otp",
+      "src_app_otp_verify",
+      "src_app_otpinput",
+      "src_app_otpinput_onkeydown",
+      "src_app_otpinput_onpaste",
+      "src_app_otpinput_setdigit",
+      "src_app_resetflow",
+      "src_app_resetflow_confirm",
+      "src_app_resetflow_requestcode",
+      "src_app_step",
+      "src_app_welcome",
+      "src_main"
+    ],
+    "3": [
+      "legacy_script_copypassword",
+      "legacy_script_copytext",
+      "legacy_script_creategenerator",
+      "legacy_script_createmeter",
+      "legacy_script_decryptentry",
+      "legacy_script_deleteentry",
+      "legacy_script_entrycard",
+      "legacy_script_errmsg",
+      "legacy_script_exportbackup",
+      "legacy_script_h",
+      "legacy_script_icon",
+      "legacy_script_iconbtn",
+      "legacy_script_openentrydialog",
+      "legacy_script_toast",
+      "legacy_script_togglereveal"
+    ],
+    "4": [
+      "legacy_script_bumpactivity",
+      "legacy_script_closesidebar",
+      "legacy_script_enterapp",
+      "legacy_script_getfiltered",
+      "legacy_script_hashstring",
+      "legacy_script_makeavatar",
+      "legacy_script_renderall",
+      "legacy_script_renderdashboard",
+      "legacy_script_rendersettings",
+      "legacy_script_rendervault",
+      "legacy_script_setview",
+      "legacy_script_timeago"
+    ],
+    "5": [
+      "legacy_script_clearrevealed",
+      "legacy_script_confirmaction",
+      "legacy_script_init",
+      "legacy_script_loaddb",
+      "legacy_script_lock",
+      "legacy_script_logout",
+      "legacy_script_resetsecretfields",
+      "legacy_script_setinputvisible",
+      "legacy_script_showscreen",
+      "legacy_script_switchtab",
+      "legacy_script_wipesensitiveui",
+      "legacy_script_wireevents"
+    ],
+    "6": [
+      "legacy_script",
+      "legacy_script_checkthrottle",
+      "legacy_script_dec",
+      "legacy_script_decryptjson",
+      "legacy_script_generatepassword",
+      "legacy_script_importbackup",
+      "legacy_script_randomint",
+      "legacy_script_registerfail",
+      "legacy_script_sanitizeentry",
+      "legacy_script_usererror",
+      "legacy_script_verifymaster"
+    ],
+    "7": [
+      "legacy_script_assessstrength",
+      "legacy_script_changemaster",
+      "legacy_script_derivekey",
+      "legacy_script_enc",
+      "legacy_script_encryptjson",
+      "legacy_script_parseurl",
+      "legacy_script_savedb",
+      "legacy_script_saveentry",
+      "legacy_script_signup",
+      "legacy_script_validatenewmaster",
+      "legacy_script_withbusy"
+    ],
+    "8": [
+      "vite_config"
+    ]
+  },
+  "cohesion": {
+    "0": 0.229064039408867,
+    "1": 0.08333333333333333,
+    "2": 0.09881422924901186,
+    "3": 0.34285714285714286,
+    "4": 0.24242424242424243,
+    "5": 0.2878787878787879,
+    "6": 0.32727272727272727,
+    "7": 0.3090909090909091,
+    "8": 1.0
+  },
+  "gods": [
+    {
+      "id": "legacy_script_wireevents",
+      "label": "wireEvents()",
+      "degree": 29
+    },
+    {
+      "id": "legacy_script_toast",
+      "label": "toast()",
+      "degree": 14
+    },
+    {
+      "id": "legacy_script_h",
+      "label": "h()",
+      "degree": 12
+    },
+    {
+      "id": "legacy_script_entrycard",
+      "label": "entryCard()",
+      "degree": 12
+    },
+    {
+      "id": "legacy_script_creategenerator",
+      "label": "createGenerator()",
+      "degree": 11
+    },
+    {
+      "id": "legacy_script_saveentry",
+      "label": "saveEntry()",
+      "degree": 10
+    },
+    {
+      "id": "legacy_script_changemaster",
+      "label": "changeMaster()",
+      "degree": 10
+    },
+    {
+      "id": "netlify_functions_send_otp_handler",
+      "label": "handler()",
+      "degree": 10
+    },
+    {
+      "id": "netlify_functions_lib_env",
+      "label": "env()",
+      "degree": 9
+    },
+    {
+      "id": "netlify_functions_lib_json",
+      "label": "json()",
+      "degree": 9
+    }
+  ],
+  "surprises": [
+    {
+      "source": "handler()",
+      "target": "env()",
+      "source_files": [
+        "netlify/functions/accounts.js",
+        "netlify/functions/_lib.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "handler()",
+      "target": "env()",
+      "source_files": [
+        "netlify/functions/reset-password.js",
+        "netlify/functions/_lib.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "handler()",
+      "target": "env()",
+      "source_files": [
+        "netlify/functions/send-otp.js",
+        "netlify/functions/_lib.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "handler()",
+      "target": "env()",
+      "source_files": [
+        "netlify/functions/verify-otp.js",
+        "netlify/functions/_lib.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "handler()",
+      "target": "json()",
+      "source_files": [
+        "netlify/functions/accounts.js",
+        "netlify/functions/_lib.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "cross-file semantic connection"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

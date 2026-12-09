@@ -1,4 +1,4 @@
-import { env, json, checkOtpToken, accountsStore, hashPassword, ensureAdmin } from './_lib.js';
+import { env, json, checkOtpToken, accountsStore, hashPassword, ensureAdmin, encrypt } from './_lib.js';
 
 export async function handler(event) {
   if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' });
@@ -25,7 +25,8 @@ export async function handler(event) {
   if (!account) return json(404, { error: 'No account found for this email.' });
 
   const { salt, hash } = hashPassword(newPassword);
-  await store.setJSON(result.email, { ...account, salt, hash });
+  const pwEnc = encrypt(newPassword, OTP_SECRET);
+  await store.setJSON(result.email, { ...account, salt, hash, pwEnc });
 
   return json(200, { ok: true });
 }

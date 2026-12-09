@@ -346,6 +346,8 @@ function AdminDashboard({ session, email, signOut }) {
     catch (err) { setError(err.message); }
   }
 
+  function copy(text) { navigator.clipboard?.writeText(text); }
+
   const fmt = (ts) => (ts ? new Date(ts).toLocaleString() : '—');
 
   return (
@@ -378,8 +380,13 @@ function AdminDashboard({ session, email, signOut }) {
               <div className="item-main">
                 <div className="item-site">{a.email} {a.isAdmin && <span className="badge small">admin</span>}</div>
                 <div className="item-user">Signed up: {fmt(a.createdAt)}</div>
+                <div className="item-pw">
+                  <span className="pw-label">Encrypted password (AES-256-GCM):</span>
+                  <code title={a.encrypted || ''}>{a.encrypted || '— (created before encryption)'}</code>
+                </div>
               </div>
               <div className="item-actions">
+                {a.encrypted && <button className="chip" onClick={() => copy(a.encrypted)}>Copy</button>}
                 {!a.isAdmin && <button className="chip danger" onClick={() => remove(a.email)}>Delete</button>}
               </div>
             </li>

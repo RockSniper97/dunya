@@ -1,0 +1,62 @@
+{
+  "_legacy/script.js": {
+    "mtime": 1796581749.3111148,
+    "seen": 1796827887.8383884,
+    "ast_hash": "a1837ac223a0d7adae8340097f4e2ced",
+    "semantic_hash": "a1837ac223a0d7adae8340097f4e2ced"
+  },
+  "netlify/functions/_lib.js": {
+    "mtime": 1796827435.0066543,
+    "seen": 1796827887.8383949,
+    "ast_hash": "ffc794d0d66aa796e13ef15a9fef11be",
+    "semantic_hash": "ffc794d0d66aa796e13ef15a9fef11be"
+  },
+  "netlify/functions/accounts.js": {
+    "mtime": 1796827459.6431391,
+    "seen": 1796827887.8383982,
+    "ast_hash": "72068abe1b5a99c671c776cb169ac6ea",
+    "semantic_hash": "72068abe1b5a99c671c776cb169ac6ea"
+  },
+  "netlify/functions/reset-password.js": {
+    "mtime": 1796827451.9691188,
+    "seen": 1796827887.8384,
+    "ast_hash": "7c68805e2e85b07e70fb895f1a529d86",
+    "semantic_hash": "7c68805e2e85b07e70fb895f1a529d86"
+  },
+  "netlify/functions/send-otp.js": {
+    "mtime": 1796827445.436643,
+    "seen": 1796827887.8384013,
+    "ast_hash": "005ab959900cb2aceb2dae4ddd4c85fd",
+    "semantic_hash": "005ab959900cb2aceb2dae4ddd4c85fd"
+  },
+  "netlify/functions/verify-otp.js": {
+    "mtime": 1796586586.1198142,
+    "seen": 1796827887.8384027,
+    "ast_hash": "b3a4d32bacf05c22a5b6e98385b48109",
+    "semantic_hash": "b3a4d32bacf05c22a5b6e98385b48109"
+  },
+  "package.json": {
+    "mtime": 1796585694.3564596,
+    "seen": 1796827887.8384047,
+    "ast_hash": "854d3e526c1734a0d2d0c8e85bca510c",
+    "semantic_hash": "854d3e526c1734a0d2d0c8e85bca510c"
+  },
+  "src/App.jsx": {
+    "mtime": 1796827474.617742,
+    "seen": 1796827887.838406,
+    "ast_hash": "0f13e1e40e09b56729120fc50868a8cd",
+    "semantic_hash": "0f13e1e40e09b56729120fc50868a8cd"
+  },
+  "src/main.jsx": {
+    "mtime": 1796582815.2022526,
+    "seen": 1796827887.8384078,
+    "ast_hash": "80c5f02e4af0a4367898c1d215658ca0",
+    "semantic_hash": "80c5f02e4af0a4367898c1d215658ca0"
+  },
+  "vite.config.js": {
+    "mtime": 1796582801.391229,
+    "seen": 1796827887.838409,
+    "ast_hash": "781d553789ca9dd32b51b656a60c6db5",
+    "semantic_hash": "781d553789ca9dd32b51b656a60c6db5"
+  }
+}

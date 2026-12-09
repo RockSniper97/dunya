@@ -23,6 +23,7 @@ export async function handler(event) {
             email: rec.email,
             createdAt: rec.createdAt || null,
             isAdmin: !!rec.isAdmin || isAdminEmail(rec.email),
+            encrypted: rec.pwEnc || null, // AES-256-GCM ciphertext of the password
           });
         }
       }

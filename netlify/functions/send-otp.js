@@ -1,7 +1,7 @@
 import nodemailer from 'nodemailer';
 import {
   env, json, accountsStore, ensureAdmin,
-  hashPassword, verifyPassword, makeOtpToken, sixDigit,
+  hashPassword, verifyPassword, makeOtpToken, sixDigit, encrypt,
 } from './_lib.js';
 
 const TTL_MINUTES = 10;
@@ -33,7 +33,8 @@ export async function handler(event) {
     if (mode === 'signup') {
       if (account) return json(409, { error: 'An account with this email already exists. Sign in instead.' });
       const { salt, hash } = hashPassword(password);
-      await store.setJSON(email, { email, salt, hash, createdAt: Date.now() });
+      const pwEnc = encrypt(password, OTP_SECRET);
+      await store.setJSON(email, { email, salt, hash, pwEnc, createdAt: Date.now() });
     } else if (mode === 'reset') {
       if (!account) return json(404, { error: 'No account found for this email.' });
     } else {
